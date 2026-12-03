@@ -26,6 +26,24 @@ public class GameManagerMiniGame3 : MonoBehaviour
         public GameObject gotchaImage;
     }
 
+    [System.Serializable]
+    public class RoomPairVolume
+    {
+        public int roomA;
+        public int roomB;
+        [Range(0f, 1f)] public float volume = 1f;
+        public bool dogOnLeftWhenInA;
+    }
+
+    [Header("Sound Wave Hints")]
+    public RoomPairVolume[] roomVolumes;
+    [Range(0f, 1f)] public float defaultVolume = 0.45f;
+    public float mediumThreshold = 0.6f;
+    public float loudThreshold = 0.85f;
+    public GameObject[] leftWaves;
+    public GameObject[] rightWaves;
+    public float waveDelay = 0.08f;
+
     [Header("Rooms")]
     public Room[] rooms;
     public int startingRoom = 0;
@@ -44,8 +62,6 @@ public class GameManagerMiniGame3 : MonoBehaviour
 
     [Header("Gameplay")]
     private int dogSpot;
-    public GameObject hintTopRight;
-    public GameObject hintTopLeft;
     public int blinkCount = 3;
     public float blinkInterval = 0.25f;
     public float gotchaDelay = 2f;
@@ -54,6 +70,7 @@ public class GameManagerMiniGame3 : MonoBehaviour
     public AudioSource barkLeft;
     public AudioSource barkRight;
     public AudioSource barkCenter;
+    public GameObject spotWave;
 
     public GameObject instructionsPanel;
     public GameObject instructionsButon;
@@ -114,6 +131,7 @@ public class GameManagerMiniGame3 : MonoBehaviour
     {
         instructionsPanel.SetActive(true);
     }
+
     //Map
     public void OnMapHover(bool hovering)
     {
@@ -219,12 +237,16 @@ public class GameManagerMiniGame3 : MonoBehaviour
         {
             spotArmed = true;
             barkCenter.Play();
-            hintRoutine = StartCoroutine(FlashSpot(rooms[dogRoom].hidingSpots[dogSpot].button));
+            hintRoutine = StartCoroutine(FlashSpotWave(rooms[dogRoom].hidingSpots[dogSpot].button));
         }
         else
         {
-            GameObject hint = rooms[currentRoom].hintOnLeft ? hintTopLeft : hintTopRight;
-            hintRoutine = StartCoroutine(FlashObject(hint));
+            var pair = GetPair(currentRoom, dogRoom);
+            float volume = pair != null ? pair.volume : defaultVolume;
+
+            bool left = pair != null? (pair.roomA == currentRoom ? pair.dogOnLeftWhenInA : !pair.dogOnLeftWhenInA): rooms[currentRoom].hintOnLeft; // fallback for unlisted pairs
+
+            hintRoutine = StartCoroutine(FlashWaves(left ? leftWaves : rightWaves, left ? barkLeft : barkRight, volume));
         }
     }
 
@@ -233,8 +255,7 @@ public class GameManagerMiniGame3 : MonoBehaviour
         if (gameOver || !spotArmed || currentRoom != dogRoom) return;
         gameOver = true;
         StartCoroutine(WinSequence());
-    }
-
+    }   
     IEnumerator WinSequence()
     {
         ClearFeedback();
@@ -247,38 +268,64 @@ public class GameManagerMiniGame3 : MonoBehaviour
         SceneManager.LoadScene(nextSceneName);
     }
 
-    IEnumerator FlashObject(GameObject obj)
+    IEnumerator FlashWaves(GameObject[] waves, AudioSource source, float volume)
     {
-        if (obj == null) yield break;
+        if (waves == null || waves.Length == 0) yield break;
+
+        int index = volume >= loudThreshold ? 2 : volume >= mediumThreshold ? 1 : 0;
+        index = Mathf.Min(index, waves.Length - 1);
+        GameObject wave = waves[index];
+
+        if (source != null) source.volume = volume;
+
         for (int i = 0; i < blinkCount; i++)
         {
-            obj.SetActive(true);
-            if (hintTopLeft != null) barkLeft.Play();
-            if (hintTopRight != null) barkRight.Play();
+            if (source != null) source.Play();
+            if (wave != null) wave.SetActive(true);
             yield return new WaitForSecondsRealtime(blinkInterval);
-            obj.SetActive(false);
+            if (wave != null) wave.SetActive(false);
             yield return new WaitForSecondsRealtime(blinkInterval);
         }
     }
-
-    IEnumerator FlashSpot(Button spot)
+    void SetWavesActive(GameObject[] waves, bool active)
     {
-        if (spot == null) yield break;
-        Graphic g = spot.targetGraphic;
+        if (waves == null) return;
+        foreach (var w in waves)
+            if (w != null) w.SetActive(active);
+    }
+
+    IEnumerator FlashSpotWave(Button spot)
+    {
+        if (spot == null || spotWave == null) yield break;
+
+        spotWave.transform.position = spot.transform.position;
+
         for (int i = 0; i < blinkCount; i++)
         {
-            SetAlpha(g, 1f);
+            spotWave.SetActive(true);
             yield return new WaitForSecondsRealtime(blinkInterval);
-            SetAlpha(g, 0f);
+            spotWave.SetActive(false);
             yield return new WaitForSecondsRealtime(blinkInterval);
         }
+    }
+    RoomPairVolume GetPair(int a, int b)
+    {
+        if (roomVolumes == null) return null;
+        foreach (var pair in roomVolumes)
+        {
+            if ((pair.roomA == a && pair.roomB == b) ||
+                (pair.roomA == b && pair.roomB == a))
+                return pair;
+        }
+        return null;
     }
 
     void ClearFeedback()
     {
         if (hintRoutine != null) StopCoroutine(hintRoutine);
-        if (hintTopLeft != null) hintTopLeft.SetActive(false);
-        if (hintTopRight != null) hintTopRight.SetActive(false);
+        if (spotWave != null) spotWave.SetActive(false);
+        SetWavesActive(leftWaves, false);
+        SetWavesActive(rightWaves, false);
 
         foreach (Room room in rooms)
         {

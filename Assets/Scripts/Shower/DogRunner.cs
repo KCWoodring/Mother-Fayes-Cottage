@@ -5,7 +5,8 @@ public class DogRunner : MonoBehaviour
 {
     public float speed = 900f;                         
     public Vector2 turnTime = new Vector2(0.4f, 1.5f);  
-    public bool spriteFacesRight = false;               
+    public bool spriteFacesRight = false;
+    public Minigame4Manager manager;
 
     RectTransform rect, parentRect;
     float dir = 1f, nextTurn;
@@ -18,6 +19,8 @@ public class DogRunner : MonoBehaviour
 
     void Update()
     {
+        if (manager.dogShaking) return;
+
         if (Time.time >= nextTurn)
         {
             dir = Random.value < 0.5f ? -1f : 1f;
