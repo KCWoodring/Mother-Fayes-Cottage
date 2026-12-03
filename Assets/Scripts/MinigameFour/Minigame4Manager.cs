@@ -18,6 +18,10 @@ public class Minigame4Manager : MonoBehaviour
     InputAction pointAction;
     private Vector3 scaleChange;
     private Vector3 originalScale;
+    public Animator dogAnimator;
+    static readonly int ShakeHash = Animator.StringToHash("Shake");
+    private bool shakeStarted;
+
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -35,6 +39,8 @@ public class Minigame4Manager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        dogAnimator.SetBool(ShakeHash, dogShaking);
+
         if (IsPointerOverSpecificElement(bubble1) && bubble1.activeSelf) 
         {            
             bubble1.transform.localScale += scaleChange;
@@ -68,16 +74,18 @@ public class Minigame4Manager : MonoBehaviour
         if (poppedBubbles.Count > 2)
         {
             dogShaking = false;
+            shakeStarted = false;
             poppedBubbles.Clear();
+            StartCoroutine(ShakeDone());
         }
-        if(dogShaking)
-        { 
-            foreach(GameObject bubble in impairingBubbles)
+        if(dogShaking && !shakeStarted)
+        {
+            shakeStarted = true;
+            foreach (GameObject bubble in impairingBubbles)
             {
                 bubble.SetActive(true);
             }
             StartCoroutine(Grow(1f, 10.7f));
-            StartCoroutine(ShakeDone());
         }
     }
 
@@ -103,7 +111,6 @@ public class Minigame4Manager : MonoBehaviour
 
     IEnumerator ShakeDone()
     {
-        dogShaking = false;
         yield return new WaitForSeconds(Random.Range(15,30));
         dogShaking = true;
     }

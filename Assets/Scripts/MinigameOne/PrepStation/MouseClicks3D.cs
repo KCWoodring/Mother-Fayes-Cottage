@@ -18,6 +18,7 @@ public class MouseClicks3D : MonoBehaviour
 
     public GameObject prepStationZone;
     public GameObject cookStationZone;
+    public GameObject backButton;
 
     Animator recipeAnimator;
 
@@ -43,6 +44,7 @@ public class MouseClicks3D : MonoBehaviour
         bool atStation = atPrep || atCook;
         prepStationManager.enabled = atPrep;
         if (prepStationZone != null) prepStationZone.SetActive(!atPrep);
+        if (backButton != null) backButton.SetActive(atStation);
 
         if (clickAction.WasPressedThisFrame())
         {
@@ -63,8 +65,8 @@ public class MouseClicks3D : MonoBehaviour
             if ("Toy" == clickedObjectName)
             {
                 puppy.GetComponent<Animator>().SetBool("GettingAttention", false);
-            }     
-            if ("Counter" == clickedObjectName)
+            }
+            if (clickedObject == backButton)
             {
                 ZoomToCounter();
             }

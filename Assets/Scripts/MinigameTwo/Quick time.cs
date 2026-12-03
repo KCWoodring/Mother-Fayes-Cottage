@@ -22,6 +22,12 @@ public class Quicktime : MonoBehaviour
     private float ratio;
     private bool isTargetActive = false;
 
+    InputAction clickAction;
+
+    void Awake()
+    {
+        clickAction = InputSystem.actions.FindAction("Click");
+    }
     public void Begin()
     {
         ratio = startRatio;
@@ -38,6 +44,7 @@ public class Quicktime : MonoBehaviour
         Resize();
 
         if (SpacePressed()) { End(GetZone(ratio)); return; }
+        else if (ClickPressed()) { End(GetZone(ratio)); return; }
         if (ratio <= 0f) End(Zone.Grey);
     }
     void End(Zone zone)
@@ -56,6 +63,10 @@ public class Quicktime : MonoBehaviour
     bool SpacePressed()
     {
         return (Keyboard.current != null && Keyboard.current.spaceKey.wasPressedThisFrame);
+    }
+    bool ClickPressed()
+    {
+        return clickAction != null && clickAction.WasPressedThisFrame();
     }
     public void Resize()
     {
