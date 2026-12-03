@@ -14,6 +14,10 @@ public class DogMovement : MonoBehaviour
     [SerializeField] private LayerMask groundLayer;
     [SerializeField] private float stopDistance = 0.3f;
 
+    [Header("Audio")]
+    public AudioSource dogAudio;
+    public AudioClip grassRunningClip;
+
     private CharacterController controller;
     private InputAction pointAction;
     private Vector3 horizontalVelocity;
@@ -49,6 +53,7 @@ public class DogMovement : MonoBehaviour
             else
                 target = toDestination.normalized;
         }
+        UpdateRunSound(hasDestination);
 
         horizontalVelocity = Vector3.MoveTowards(horizontalVelocity, target * runSpeed, acceleration * Time.deltaTime);
 
@@ -96,8 +101,22 @@ public class DogMovement : MonoBehaviour
         horizontalVelocity = Vector3.zero;
         verticalVelocity = 0f;
         hasDestination = false;
-
-        // if control comes back while the button is still held, ignore it until released
         waitForRelease = on;
+
+        if (!on) UpdateRunSound(false);
+    }
+    private void UpdateRunSound(bool running)
+    {
+        if (dogAudio == null || grassRunningClip == null) return;
+
+        if (running && !dogAudio.isPlaying)
+        {
+            dogAudio.clip = grassRunningClip;
+            dogAudio.Play();
+        }
+        else if (!running && dogAudio.isPlaying)
+        {
+            dogAudio.Stop();
+        }
     }
 }

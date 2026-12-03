@@ -23,15 +23,21 @@ public class ShowerSprayer : MonoBehaviour
     public Sprite ShowerHOn;
     public Sprite ShowerHOff;
 
+    [Header("Audio")]
+    public AudioSource sprayAudio;
+
     private Vector3 startScale;
 
     [SerializeField] Showering showeringScript;
 
     float nextBlast;
 
-    void OnEnable() => Cursor.visible = false;  
-    void OnDisable() => Cursor.visible = true;
-
+    void OnEnable() => Cursor.visible = false;
+    void OnDisable() 
+    {
+        Cursor.visible = true;
+        SetSpraySound(false);
+    }
     void Start()
     {
         startScale = transform.localScale;
@@ -42,10 +48,16 @@ public class ShowerSprayer : MonoBehaviour
 
         transform.position = mouse.position.ReadValue();
 
-        if (showeringScript.isRunning == false) return;
+        if (showeringScript.isRunning == false)
+        {
+            SetSpraySound(false);
+            return;
+        }
 
         bool spray = mouse.leftButton.isPressed;
         bool blast = mouse.rightButton.isPressed;
+
+        SetSpraySound(spray || blast);
 
         showerAnimator.enabled = blast || spray;
         showerAnimator.SetBool(BlastHash, blast);
@@ -82,14 +94,22 @@ public class ShowerSprayer : MonoBehaviour
         else if (spray && !blast)
         {
             foreach (var h in hits)
-                h.GetComponent<SudSpot>().Rinse(sprayRinse * Time.deltaTime);
-            ShowerHead.sprite = ShowerHOn;
-
+            {
+                var spot = h.GetComponent<SudSpot>();
+                if (spot != null) spot.Rinse(sprayRinse * Time.deltaTime);
+            }
         }
         else if (!spray||!blast)
         {
             ShowerHead.sprite = ShowerHOff;
         }
+    }
+    void SetSpraySound(bool on)
+    {
+        if (sprayAudio == null) return;
+
+        if (on && !sprayAudio.isPlaying) sprayAudio.Play();
+        else if (!on && sprayAudio.isPlaying) sprayAudio.Stop();
     }
 
     void OnDrawGizmosSelected() => Gizmos.DrawWireSphere(transform.position, radius);

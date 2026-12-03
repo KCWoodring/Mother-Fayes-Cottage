@@ -7,22 +7,29 @@ public class UIManager : MonoBehaviour
     public CountdownTimer timer;
     public PuppyAttention puppyAttention;
 
+    [Header("Audio")]
+    public AudioSource uiAudio;
+    public AudioClip instructionsClip;
+
+
     bool recipeShown = false;
     bool timerStarted = false;
-
+    
     public bool InstructionsOpen => instructionsPage.activeSelf;
 
     void Start()
     {
-        OpenInstructions();
+        instructionsPage.SetActive(true);
     }
     public void OpenInstructions()
     {
+        PlayClick();
         instructionsPage.SetActive(true);
     }
 
     public void CloseInstructions()
     {
+        PlayClick();
         instructionsPage.SetActive(false);
 
         if (!recipeShown)
@@ -30,6 +37,11 @@ public class UIManager : MonoBehaviour
             recipeShown = true;
             recipeAnimator.SetBool("Open", true);
         }
+    }
+    void PlayClick()
+    {
+        if (uiAudio != null && instructionsClip != null)
+            uiAudio.PlayOneShot(instructionsClip);
     }
     //3D mouse clicks calls this
     public void NotifyRecipeClosed()

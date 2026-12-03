@@ -70,6 +70,8 @@ public class GameManagerMiniGame3 : MonoBehaviour
     public AudioSource barkLeft;
     public AudioSource barkRight;
     public AudioSource barkCenter;
+    public AudioSource uiAudio;
+    public AudioClip instructionsClip;
     public GameObject spotWave;
 
     public GameObject instructionsPanel;
@@ -125,10 +127,12 @@ public class GameManagerMiniGame3 : MonoBehaviour
     }
     public void StartGame()
     {
+        PlayClick();
         instructionsPanel.SetActive(false);
     }
     public void ShowInstructions()
     {
+        PlayClick();
         instructionsPanel.SetActive(true);
     }
 
@@ -248,6 +252,11 @@ public class GameManagerMiniGame3 : MonoBehaviour
 
             hintRoutine = StartCoroutine(FlashWaves(left ? leftWaves : rightWaves, left ? barkLeft : barkRight, volume));
         }
+    }
+    void PlayClick()
+    {
+        if (uiAudio != null && instructionsClip != null)
+            uiAudio.PlayOneShot(instructionsClip);
     }
 
     void OnDogFound()

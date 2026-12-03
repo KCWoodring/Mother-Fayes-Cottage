@@ -18,6 +18,10 @@ public class StopWatchTimer : MonoBehaviour
     [SerializeField] private float timeLimit = 90f;
     [SerializeField] private string loserSceneName = "MiniGame2LoseScene";
 
+    [Header("Audio")]
+    public AudioSource uiAudio;
+    public AudioClip instructionsClip;
+
     public float Elapsed { get; private set; }
     public bool IsRunning { get; private set; }
 
@@ -42,11 +46,18 @@ public class StopWatchTimer : MonoBehaviour
     }
     public void ShowInstructions()
     {
+        PlayClick();
         instructionsPanel.SetActive(true);
+    }
+    void PlayClick()
+    {
+        if (uiAudio != null && instructionsClip != null)
+            uiAudio.PlayOneShot(instructionsClip);
     }
 
     public void StartWatch()
     {
+        PlayClick();
         instructionsPanel.SetActive(false);
         IsRunning = true;
     } 
