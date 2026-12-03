@@ -22,7 +22,7 @@ public class Minigame4Manager : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        scaleChange = new Vector3(-0.01f, -0.01f, -0.01f);
+        scaleChange = new Vector3(-0.1f, -0.1f, -0.1f);
         originalScale = new Vector3(10.718f, 10.718f, 10.718f);
         pointAction = InputSystem.actions.FindAction("Point");
         impairingBubbles.Add(bubble1);
@@ -76,25 +76,39 @@ public class Minigame4Manager : MonoBehaviour
             {
                 bubble.SetActive(true);
             }
+            StartCoroutine(Grow(1f, 10.7f));
             StartCoroutine(ShakeDone());
         }
+    }
+
+    IEnumerator Grow(float duration, float targetScale)
+    {
+        foreach(GameObject bubble in impairingBubbles)
+        {
+            Vector3 startScale = bubble.transform.localScale;
+            Vector3 endScale = Vector3.one * targetScale;
+            float elapsed = 0f;
+
+            while (elapsed < duration)
+            {
+                bubble.transform.localScale = Vector3.Lerp(startScale, endScale, elapsed / duration);
+                elapsed += Time.deltaTime;
+                yield return null;
+            }
+
+            bubble.transform.localScale = endScale;
+        }
+        
     }
 
     IEnumerator ShakeDone()
     {
         dogShaking = false;
-        bubble1.transform.localScale = originalScale;  
-        bubble2.transform.localScale = originalScale;  
-        bubble3.transform.localScale = originalScale;  
         yield return new WaitForSeconds(Random.Range(15,30));
-        foreach(GameObject bubble in impairingBubbles)
-        {
-            bubble.SetActive(true);
-            bubble.GetComponent<Animator>().Play("IncreaseSize");
-        }
         dogShaking = true;
     }
 
+    
     private bool IsPointerOverSpecificElement(GameObject targetGameObject) 
     {        
         PointerEventData pointerData = new PointerEventData(eventSystem) 

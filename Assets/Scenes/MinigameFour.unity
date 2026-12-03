@@ -267,7 +267,6 @@ GameObject:
   - component: {fileID: 71632804}
   - component: {fileID: 71632806}
   - component: {fileID: 71632805}
-  - component: {fileID: 71632807}
   m_Layer: 5
   m_Name: ImpairBubble1
   m_TagString: Untagged
@@ -332,28 +331,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 71632803}
   m_CullTransparentMesh: 1
---- !u!95 &71632807
-Animator:
-  serializedVersion: 7
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 71632803}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: f056c69c8ff7b284aa5a45ca38088533, type: 2}
-  m_CullingMode: 2
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_AnimatePhysics: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &175502400
 GameObject:
   m_ObjectHideFlags: 0
@@ -1897,7 +1874,6 @@ GameObject:
   - component: {fileID: 1059094807}
   - component: {fileID: 1059094809}
   - component: {fileID: 1059094808}
-  - component: {fileID: 1059094810}
   m_Layer: 5
   m_Name: ImpairBubble2
   m_TagString: Untagged
@@ -1962,28 +1938,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1059094806}
   m_CullTransparentMesh: 1
---- !u!95 &1059094810
-Animator:
-  serializedVersion: 7
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1059094806}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: f056c69c8ff7b284aa5a45ca38088533, type: 2}
-  m_CullingMode: 2
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_AnimatePhysics: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &1076085681
 GameObject:
   m_ObjectHideFlags: 0
@@ -2529,7 +2483,6 @@ GameObject:
   - component: {fileID: 1392105421}
   - component: {fileID: 1392105423}
   - component: {fileID: 1392105422}
-  - component: {fileID: 1392105424}
   m_Layer: 5
   m_Name: ImpairBubble3
   m_TagString: Untagged
@@ -2594,28 +2547,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1392105420}
   m_CullTransparentMesh: 1
---- !u!95 &1392105424
-Animator:
-  serializedVersion: 7
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1392105420}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: f056c69c8ff7b284aa5a45ca38088533, type: 2}
-  m_CullingMode: 2
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_AnimatePhysics: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &1572302496
 GameObject:
   m_ObjectHideFlags: 0
@@ -3384,6 +3315,7 @@ MonoBehaviour:
   bubble1: {fileID: 71632803}
   bubble2: {fileID: 1059094806}
   bubble3: {fileID: 1392105420}
+  dog: {fileID: 0}
   raycaster: {fileID: 537488897}
   eventSystem: {fileID: 1594740254}
 --- !u!1 &2065301235
