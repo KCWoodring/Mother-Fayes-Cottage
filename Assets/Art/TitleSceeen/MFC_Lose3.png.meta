@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: d2f9cde8d9444c34f8412c424604ad07
+guid: 2b7ba662d66dcb445b8e12f4fdf8826f
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -5648801257646222016
-    second: MFC_Lose3_0
+      213: -4521349853383577551
+    second: IMG_0113_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -102,7 +102,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: MFC_Lose3_0
+      name: IMG_0113_0
       rect:
         serializedVersion: 2
         x: 0
@@ -117,8 +117,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 045973f4f2d6b91b0800000000000000
-      internalID: -5648801257646222016
+      spriteID: 130bec37340f041c0800000000000000
+      internalID: -4521349853383577551
       vertices: []
       indices: 
       edges: []
