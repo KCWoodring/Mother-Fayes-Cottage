@@ -20,6 +20,11 @@ public class MeatCooking : MonoBehaviour
     public Material brownMaterial;
     public Material burntMaterial;
 
+    [Header("Audio")]
+    public AudioClip sizzleClip;
+    public AudioClip burningClip;
+    public AudioSource audioSource;
+
     public float cookTime { get; private set; }
     public bool isCooking { get; private set; }
     public CookState state { get; private set; } = CookState.Raw;
@@ -27,6 +32,10 @@ public class MeatCooking : MonoBehaviour
     void Awake()
     {
         if (meatRenderer == null) meatRenderer = GetComponent<MeshRenderer>();
+        if (audioSource == null) audioSource = GetComponent<AudioSource>();
+
+        audioSource.loop = true;
+        audioSource.playOnAwake = false;
     }
 
     void Start()
@@ -78,6 +87,32 @@ public class MeatCooking : MonoBehaviour
                 isCooking = false; // nothing left to cook
                 break;
         }
+        UpdateAudio();
+    }
+    void UpdateAudio()
+    {
+        AudioClip wanted = null;
+
+        if (state == CookState.Burnt) wanted = burningClip;
+        else if (isCooking && state == CookState.Brown) wanted = burningClip;
+        else if (isCooking && (state == CookState.Raw || state == CookState.Half)) wanted = sizzleClip;
+
+        if (wanted == null)
+        {
+            audioSource.Stop();
+        }
+        else if (audioSource.clip != wanted || !audioSource.isPlaying)
+        {
+            audioSource.clip = wanted;
+            audioSource.Play();
+        }
+    }
+    void SetPlaying(AudioSource audioSource, bool shouldPlay)
+    {
+        if (audioSource == null || audioSource.clip == null) return;
+
+        if (shouldPlay && !audioSource.isPlaying) audioSource.Play();
+        else if (!shouldPlay && audioSource.isPlaying) audioSource.Stop();
     }
     public void SendToPot()
     {
@@ -92,8 +127,8 @@ public class MeatCooking : MonoBehaviour
         }
     }
 
-    public void StartCooking() { isCooking = true; }
-    public void PauseCooking() { isCooking = false; }
+    public void StartCooking() { isCooking = true; UpdateAudio(); }
+    public void PauseCooking() { isCooking = false; UpdateAudio(); }
 
     public void ResetCooking()
     {

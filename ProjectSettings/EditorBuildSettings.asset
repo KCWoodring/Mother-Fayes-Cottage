@@ -41,5 +41,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/FinalWinScreen.unity
     guid: 997e3a56ed89a7b4fad1be55b96f390e
+  - enabled: 1
+    path: Assets/Scenes/CreditsScene.unity
+    guid: ca1b1c36a73407b459d35c57d59cdfd1
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

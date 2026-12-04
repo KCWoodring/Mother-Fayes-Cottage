@@ -19,6 +19,9 @@ public class Showering : MonoBehaviour
     public GameObject instructionsPanel;
     public GameObject instructionsButon;
 
+    public AudioSource uiAudio;
+    public AudioClip instructionsClip;
+
     void Start()
     {
         spots = dog.GetComponentsInChildren<SudSpot>();
@@ -43,11 +46,13 @@ public class Showering : MonoBehaviour
     }
     public void StartGame()
     {
+        PlayClick();
         instructionsPanel.SetActive(false);
         isRunning = true;
     }
     public void ShowInstructions()
     {
+        PlayClick();
         instructionsPanel.SetActive(true);
     }
 
@@ -56,6 +61,11 @@ public class Showering : MonoBehaviour
         foreach (var suds in spots)
             if (suds != null) return false;
         return true;
+    }
+    void PlayClick()
+    {
+        if (uiAudio != null && instructionsClip != null)
+            uiAudio.PlayOneShot(instructionsClip);
     }
     void OnWin() 
     { 
